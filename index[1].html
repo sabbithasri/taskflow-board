@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>taskflow-board</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="app">
+
+  <aside class="sidebar">
+    <div class="logo">✓</div>
+    <h2>TaskFlow</h2>
+    <p class="tagline">Organize • Plan • Achieve</p>
+
+    <nav>
+      <div class="nav-item active">▦ &nbsp; Task Board</div>
+      <div class="nav-item">▥ &nbsp; Analytics</div>
+      <div class="nav-item">⚙ &nbsp; Settings</div>
+      <div class="nav-item">ⓘ &nbsp; About</div>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="clipboard">📋</div>
+      <p>Small steps...<br>Big achievements!</p>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h1>🚀 My Task Board</h1>
+        <p>Plan your work, stay productive!</p>
+      </div>
+      <button id="themeToggle" class="theme-btn">☀️</button>
+    </header>
+
+    <form id="taskForm" class="task-form">
+      <input
+        type="text"
+        id="taskInput"
+        placeholder="Add a new task..."
+        required
+      >
+
+      <select id="priority">
+        <option value="Low">🟢 Low</option>
+        <option value="Medium" selected>🚩 Medium</option>
+        <option value="High">🔴 High</option>
+      </select>
+
+      <button type="submit">➤ Add Task</button>
+    </form>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">▦ All</button>
+      <button class="filter-btn" data-filter="active">◯ Active</button>
+      <button class="filter-btn" data-filter="done">✓ Done</button>
+    </div>
+
+    <section class="board">
+
+      <div class="column todo-column">
+        <div class="column-heading">
+          <h2>🔵 To Do</h2>
+          <span id="todoCount">0</span>
+        </div>
+        <div class="task-list" id="todoList"></div>
+      </div>
+
+      <div class="column progress-column">
+        <div class="column-heading">
+          <h2>🟠 In Progress</h2>
+          <span id="progressCount">0</span>
+        </div>
+        <div class="task-list" id="progressList"></div>
+      </div>
+
+      <div class="column done-column">
+        <div class="column-heading">
+          <h2>🟢 Done</h2>
+          <span id="doneCount">0</span>
+        </div>
+        <div class="task-list" id="doneList"></div>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

@@ -1,0 +1,415 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #090b35;
+  color: white;
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 80% 90%, #4420a8 0%, transparent 40%),
+    linear-gradient(135deg, #080b35, #17105b 60%, #090b35);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 255px;
+  min-width: 255px;
+  padding: 35px 20px;
+  border-right: 1px solid rgba(255,255,255,0.15);
+  background: rgba(5, 8, 40, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  width: 75px;
+  height: 75px;
+  border-radius: 22px;
+  background: linear-gradient(135deg,#00e5ff,#8747ff);
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+  font-weight: 800;
+  box-shadow: 0 0 30px #6445ff;
+}
+
+.sidebar h2 {
+  margin-top: 15px;
+  font-size: 27px;
+}
+
+.tagline {
+  color: #b9b6ed;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+nav {
+  width: 100%;
+  margin-top: 55px;
+}
+
+.nav-item {
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 15px;
+  color: #d5d3ff;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg,#7045ff,#3629a5);
+  color: white;
+  box-shadow: 0 5px 20px #512bce55;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  text-align: center;
+  color: #c5c2ff;
+  padding-top: 40px;
+}
+
+.clipboard {
+  font-size: 85px;
+  margin-bottom: 15px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 35px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.topbar h1 {
+  font-size: clamp(25px, 3vw, 42px);
+  font-weight: 800;
+}
+
+.topbar p {
+  color: #c0bafa;
+  font-size: 17px;
+  margin-top: 8px;
+}
+
+.theme-btn {
+  border: 1px solid #6658c7;
+  border-radius: 30px;
+  background: #201b63;
+  padding: 12px 20px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* ADD TASK FORM */
+
+.task-form {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+  border-radius: 22px;
+  background: #f7f5ff;
+  box-shadow: 0 8px 35px #0004;
+  margin-bottom: 28px;
+}
+
+.task-form input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 14px;
+  font-size: 17px;
+  background: transparent;
+  color: #17133d;
+}
+
+.task-form select {
+  padding: 13px;
+  border: 1px solid #d3cdf5;
+  border-radius: 12px;
+  color: #29234f;
+  background: white;
+  font-size: 14px;
+}
+
+.task-form button {
+  padding: 15px 24px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#8745ff,#5425dc);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.task-form button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px #7945ff88;
+}
+
+/* FILTERS */
+
+.filters {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.filter-btn {
+  padding: 12px 28px;
+  border-radius: 30px;
+  border: 2px solid #5046a5;
+  background: transparent;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: linear-gradient(135deg,#8145ff,#5934d5);
+  border-color: transparent;
+}
+
+/* TASK BOARD */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.column {
+  min-height: 340px;
+  border-radius: 20px;
+  overflow: hidden;
+  color: #17152c;
+  box-shadow: 0 8px 25px #0003;
+}
+
+.todo-column {
+  background: #dcd5ff;
+}
+
+.progress-column {
+  background: #ffddca;
+}
+
+.done-column {
+  background: #c7f6e8;
+}
+
+.column-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px;
+}
+
+.column-heading h2 {
+  font-size: 20px;
+}
+
+.column-heading span {
+  background: #ffffff88;
+  padding: 5px 12px;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.task-list {
+  padding: 10px;
+}
+
+/* TASK CARDS */
+
+.task-card {
+  background: #fff;
+  border-radius: 13px;
+  padding: 17px;
+  margin-bottom: 12px;
+  border-left: 5px solid #7347ff;
+  box-shadow: 0 4px 12px #0001;
+  transition: 0.25s;
+  overflow-wrap: anywhere;
+}
+
+.task-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px #0002;
+}
+
+.task-card p {
+  color: #24213c;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.task-actions button {
+  border: none;
+  background: #eeeaff;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #39306d;
+}
+
+.task-actions button:hover {
+  background: #d9d0ff;
+}
+
+.priority {
+  font-size: 12px;
+  color: #675a9b;
+  margin-bottom: 12px;
+}
+
+.empty-message {
+  text-align: center;
+  color: #625a84;
+  font-size: 13px;
+  padding: 30px 10px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+  .sidebar {
+    width: 190px;
+    min-width: 190px;
+  }
+
+  .main-content {
+    padding: 22px;
+  }
+
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+  }
+
+  .sidebar-bottom {
+    display: none;
+  }
+
+  nav {
+    display: flex;
+    gap: 5px;
+    margin-top: 20px;
+    justify-content: center;
+  }
+
+  .nav-item {
+    padding: 10px;
+    font-size: 12px;
+    margin: 0;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  .topbar h1 {
+    font-size: 25px;
+  }
+
+  .task-form {
+    flex-wrap: wrap;
+  }
+
+  .task-form input {
+    flex-basis: 100%;
+  }
+
+  .task-form select,
+  .task-form button {
+    flex: 1;
+  }
+
+  .board {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    gap: 7px;
+  }
+
+  .filter-btn {
+    padding: 10px 17px;
+  }
+}
+
+/* LIGHT MODE */
+
+body.light-mode .app {
+  background: linear-gradient(135deg, #eef0ff, #e2d9ff);
+}
+
+body.light-mode .sidebar {
+  background: #ffffff;
+  color: #25204c;
+  border-color: #ddd5ff;
+}
+
+body.light-mode .sidebar h2,
+body.light-mode .nav-item {
+  color: #33276b;
+}
+
+body.light-mode .topbar h1 {
+  color: #21164e;
+}
+
+body.light-mode .topbar p {
+  color: #665a91;
+}
+
+body.light-mode .filter-btn {
+  color: #30245f;
+}
